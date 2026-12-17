@@ -5,9 +5,25 @@ import Hero from "./components/Hero.jsx";
 import Footer from "./components/Footer.jsx";
 import CartePlante from "./components/CartePlante.jsx";
 import Header from "./components/Header.jsx";
+import Conseil from "./components/Conseil.jsx";
 
 function App() {
   const [sombre, setSombre] = useState(false);
+
+  const conseils = [
+  {
+    titre: "Arroser moins",
+    texte: "La plupart des plantes meurent d’un excès d’eau, touchez la terre avant d’arroser.",
+  },
+  {
+    titre: "Tourner le pot",
+    texte: "Un quart de tour chaque semaine pour une pousse bien droite.",
+  },
+  {
+    titre: "Dépoussiérer",
+    texte: "Un chiffon humide sur les feuilles, elles captent mieux la lumière.",
+  },
+];
 
   function basculerTheme() {
     setSombre(!sombre);
@@ -58,6 +74,16 @@ function App() {
           </button>
         </aside>
       </div>
+
+      <section className="conseils">
+          {conseils.map((conseil) => (
+            <Conseil
+              key={conseil.titre}
+              titre={conseil.titre}
+              texte={conseil.texte}
+            />
+          ))}
+        </section>
 
       <Footer />
     </div>
