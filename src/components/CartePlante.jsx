@@ -19,6 +19,9 @@ function CartePlante({ plante }) {
         <p className="etiquette">
           {LIBELLES[plante.difficulte]}
         </p>
+        {plante.prix < 15 && (
+  <p className="etiquette-prix">Petit prix</p>
+)}
 
         <h3>{plante.nom}</h3>
         <p className="nom-latin">{plante.nomLatin}</p>
