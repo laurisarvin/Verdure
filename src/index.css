@@ -1,0 +1,556 @@
+/* Styles du site Verdure. Vous pouvez les modifier et en ajouter. */
+/* =================================================
+   PARTIE 1 – Réglages, en-tête, boutons, hero
+   ================================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Nunito", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #4A5A50;
+  background-color: #F7F5EF;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+h1, h2, h3, h4 {
+  color: #1F3A2D;
+  line-height: 1.2;
+}
+
+/* En-tête */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 80px;
+}
+
+.logo {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #1F3A2D;
+}
+
+.logo span {
+  color: #E07A5F;
+}
+
+.menu {
+  display: flex;
+  gap: 40px;
+}
+
+.menu a {
+  font-weight: 600;
+  color: #1F3A2D;
+}
+
+.menu a:hover {
+  color: #E07A5F;
+}
+
+/* Boutons */
+.bouton {
+  display: inline-block;
+  padding: 12px 28px;
+  background-color: #E07A5F;
+  color: #FFFFFF;
+  font-weight: 700;
+  border: 2px solid #E07A5F;
+  border-radius: 30px;
+}
+
+.bouton:hover {
+  background-color: #C4634A;
+  border-color: #C4634A;
+}
+
+.bouton-contour {
+  background-color: transparent;
+  color: #1F3A2D;
+  border-color: #1F3A2D;
+}
+
+/* Hero en deux colonnes */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  padding: 72px 80px;
+  background-color: #E3EDE4;
+}
+
+.hero-texte {
+  flex: 1;
+}
+
+.hero-image {
+  flex: 1;
+  height: 420px;
+  background-color: #4E7D5B;
+  border-radius: 200px 200px 24px 24px;
+}
+
+.surtitre {
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #C4634A;
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  font-size: 3.25rem;
+  margin-bottom: 20px;
+}
+
+.intro {
+  font-size: 1.125rem;
+  margin-bottom: 32px;
+}
+
+.hero-boutons {
+  display: flex;
+  gap: 16px;
+}
+
+/* =================================================
+   PARTIE 2 – Boutique
+   ================================================= */
+.boutique {
+  padding: 80px;
+}
+
+.boutique-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.boutique h2 {
+  font-size: 2.25rem;
+}
+
+.lien-fleche {
+  font-weight: 700;
+  color: #E07A5F;
+}
+
+.produits {
+  display: flex;
+  gap: 32px;
+}
+
+.produit {
+  flex: 1;
+  padding: 16px 16px 20px;
+  background-color: #FFFFFF;
+  border-radius: 16px;
+}
+
+.produit-image {
+  height: 220px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.image-1 { background-color: #8DB596; }
+.image-2 { background-color: #4E7D5B; }
+.image-3 { background-color: #C9D9A6; }
+
+.etiquette {
+  display: inline-block;
+  padding: 2px 12px;
+  background-color: #E3EDE4;
+  color: #2F5A40;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+
+.produit h3 {
+  font-size: 1.375rem;
+}
+
+.produit-bas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.prix {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #1F3A2D;
+}
+
+.bouton-ajouter {
+  padding: 8px 18px;
+  background-color: #1F3A2D;
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  font-weight: 700;
+  border-radius: 20px;
+}
+
+.bouton-ajouter:hover {
+  background-color: #E07A5F;
+}
+
+/* =================================================
+   PARTIE 3 – Pied de page
+   ================================================= */
+.footer {
+  padding: 56px 80px 24px;
+  background-color: #1F3A2D;
+  color: #B9CCBE;
+}
+
+.footer .logo,
+.footer h4 {
+  color: #F7F5EF;
+}
+
+.footer-haut {
+  display: flex;
+  gap: 48px;
+  margin-bottom: 40px;
+}
+
+.footer-marque {
+  flex: 2;
+}
+
+.footer-colonne {
+  flex: 1;
+}
+
+.footer h4 {
+  font-size: 1.0625rem;
+  margin-bottom: 12px;
+}
+
+.footer-colonne li {
+  margin-bottom: 6px;
+}
+
+.footer-bas {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 20px;
+  border-top: 1px solid #355A46;
+  font-size: 0.875rem;
+}
+
+.footer-liens {
+  display: flex;
+  gap: 24px;
+}
+
+/* =================================================
+   Mise en page de la boutique
+   ================================================= */
+
+/* Les éléments avec l'attribut hidden restent cachés */
+[hidden] {
+  display: none !important;
+}
+
+/* Le catalogue passe à la ligne : 3 cartes par ligne */
+.produits {
+  flex-wrap: wrap;
+}
+
+.produit {
+  flex: 0 1 calc((100% - 64px) / 3);
+}
+
+/* Mise en page minimale : le catalogue à gauche, le panier à droite */
+.boutique-page {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  padding: 0 80px 80px;
+}
+
+.boutique-page .boutique {
+  flex: 3;
+  padding: 48px 0 0;
+}
+
+.boutique-page .panier {
+  flex: 1;
+  margin-top: 48px;
+}
+
+/* Les pages ajoutées gardent les marges du site */
+.fiche,
+.contact {
+  padding: 48px 80px 80px;
+}
+
+/* =================================================
+   Éléments de la boutique
+   ================================================= */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bouton-theme {
+  padding: 10px 18px;
+  border: 2px solid #1F3A2D;
+  border-radius: 30px;
+  background-color: transparent;
+  color: #1F3A2D;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.menu a.actif {
+  color: #E07A5F;
+}
+
+.nb-plantes {
+  font-weight: 700;
+  color: #4E7D5B;
+}
+
+/* Outils de recherche */
+.outils {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.outils input,
+.outils select {
+  padding: 10px 16px;
+  border: 1px solid #D5DED7;
+  border-radius: 30px;
+  background-color: #FFFFFF;
+  font-family: inherit;
+  font-size: 1rem;
+  color: #1F3A2D;
+}
+
+.outils input {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* Cartes */
+.produit {
+  flex: 0 1 calc((100% - 64px) / 3);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.produit-lien h3 {
+  font-size: 1.25rem;
+}
+
+.produit-lien:hover h3 {
+  color: #E07A5F;
+}
+
+.bouton-ajouter {
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Panier */
+.panier {
+  position: sticky;
+  top: 24px;
+  padding: 28px;
+  background-color: #FFFFFF;
+  border-radius: 16px;
+}
+
+.panier h2 {
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+}
+
+.panier-lignes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.panier-ligne {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background-color: #F7F5EF;
+  border-radius: 10px;
+}
+
+.panier-retirer {
+  border: none;
+  background: none;
+  color: #C4634A;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.panier-total {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #1F3A2D;
+  margin-bottom: 16px;
+}
+
+.panier .bouton {
+  width: 100%;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Fiche plante */
+.lien-retour {
+  display: inline-block;
+  margin-bottom: 32px;
+  font-weight: 700;
+  color: #E07A5F;
+}
+
+.fiche-contenu {
+  display: flex;
+  gap: 64px;
+  align-items: center;
+}
+
+.fiche-image {
+  flex: 1;
+  height: 460px;
+  background-color: #E3EDE4;
+  border-radius: 200px 200px 24px 24px;
+}
+
+.fiche-infos {
+  flex: 1;
+}
+
+.fiche-infos h1 {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+.fiche-prix {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #E07A5F;
+  margin-bottom: 20px;
+}
+
+.fiche-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.fiche-tags li {
+  padding: 4px 14px;
+  background-color: #E3EDE4;
+  color: #2F5A40;
+  font-size: 0.875rem;
+  font-weight: 700;
+  border-radius: 20px;
+}
+
+.fiche-tags li:empty {
+  display: none;
+}
+
+/* Thème sombre */
+.site { min-height: 100vh; background-color: #F7F5EF; }
+.site.sombre { background-color: #13201A; }
+.site.sombre {
+  background-color: #13201A;
+  color: #C3D3C7;
+}
+
+.site.sombre h1,
+.site.sombre h2,
+.site.sombre h3,
+.site.sombre h4,
+.site.sombre .logo,
+.site.sombre .menu a,
+.site.sombre .prix,
+.site.sombre .panier-total,
+.site.sombre .formulaire label {
+  color: #EEF3EF;
+}
+
+.site.sombre .hero,
+.site.sombre .produit,
+.site.sombre .panier,
+.site.sombre .formulaire,
+.site.sombre .confirmation {
+  background-color: #1C2E25;
+}
+
+.site.sombre .panier-ligne {
+  background-color: #13201A;
+}
+
+.site.sombre .bouton-contour,
+.site.sombre .bouton-theme {
+  color: #EEF3EF;
+  border-color: #EEF3EF;
+}
+
+.site.sombre .outils input,
+.site.sombre .outils select {
+  background-color: #1C2E25;
+  color: #EEF3EF;
+  border-color: #355A46;
+}
+
+/* Petits éléments utiles pour les features */
+.nom-latin { font-style: italic; font-size: 0.9rem; }
+.message-vide { padding: 32px; background-color: #FFFFFF; border-radius: 16px; }
+.message-vide .bouton { margin-top: 12px; font-family: inherit; font-size: 1rem; cursor: pointer; }
+.site.sombre .message-vide { background-color: #1C2E25; }
+.panier-vide { margin-bottom: 16px; }
+.etiquette-prix { margin-left: 6px; background-color: #FBE3DA; color: #A2452C; }
+.bandeau { padding: 12px 80px; background-color: #1F3A2D; color: #F7F5EF; display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+.bandeau button { background: none; border: 1px solid #F7F5EF; color: #F7F5EF; border-radius: 20px; padding: 4px 14px; font-family: inherit; cursor: pointer; }
+.details { margin-top: 8px; font-size: 0.9rem; }
+.lien-details { margin-top: 6px; border: none; background: none; color: #C4634A; font-family: inherit; font-weight: 700; cursor: pointer; padding: 0; }
+.conseils { padding: 0 80px 80px; display: flex; gap: 32px; }
+.conseil { flex: 1; padding: 24px; background-color: #E3EDE4; border-radius: 16px; }
+.conseil h3 { margin-bottom: 8px; }
+.site.sombre .conseil { background-color: #1C2E25; }
+.liens-carte { display: flex; gap: 16px; }
