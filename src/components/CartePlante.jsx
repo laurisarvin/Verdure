@@ -1,4 +1,5 @@
 
+import { useState } from "react";
 import { formaterPrix } from "../utils/format.js";
 import { useState } from "react";
 
@@ -11,6 +12,12 @@ const LIBELLES = {
 function CartePlante({ plante }) {
 
   const [likes, setLikes] = useState(0);
+  const [detailsVisibles, setDetailsVisibles] = useState(false);
+
+  function basculerDetails() {
+    setDetailsVisibles(!detailsVisibles);
+  }
+
   return (
     <article className="produit">
       <div>
@@ -22,6 +29,10 @@ function CartePlante({ plante }) {
         <p className="etiquette">
           {LIBELLES[plante.difficulte]}
         </p>
+
+        {plante.prix < 15 && (
+          <p className="etiquette-prix">Petit prix</p>
+        )}
 
         <h3>{plante.nom}</h3>
         <p className="nom-latin">{plante.nomLatin}</p>
@@ -36,10 +47,26 @@ function CartePlante({ plante }) {
 
       <div className="produit-bas">
         <p className="prix">{formaterPrix(plante.prix)}</p>
+
         <button type="button" className="bouton-ajouter">
           Ajouter
         </button>
+
+        <button
+          type="button"
+          className="lien-details"
+          onClick={basculerDetails}
+        >
+          {detailsVisibles ? "Masquer" : "Détails"}
+        </button>
       </div>
+
+      {detailsVisibles && (
+        <div className="details-plante">
+          <p>Lumière : {plante.lumiere}</p>
+          <p>Arrosage : {plante.arrosage}</p>
+        </div>
+      )}
     </article>
   );
 }
