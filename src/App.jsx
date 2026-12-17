@@ -4,6 +4,9 @@ import { plantes } from "./data/plantes.js";
 import Hero from "./components/Hero.jsx";
 import Footer from "./components/Footer.jsx";
 import CartePlante from "./components/CartePlante.jsx";
+import Header from "./components/header.jsx";
+
+const LIBELLES = { facile: "Facile", intermediaire: "Intermédiaire", expert: "Expert" };
 
 function App() {
   const [sombre, setSombre] = useState(false);
@@ -33,6 +36,11 @@ function App() {
             className="bouton-theme"
             onClick={basculerTheme}
           >
+
+      <Header />
+
+      <div className="header-actions">
+          <button type="button" className="bouton-theme" onClick={basculerTheme}>
             Thème sombre
           </button>
 
@@ -40,7 +48,7 @@ function App() {
             Mon panier
           </a>
         </div>
-      </header>
+      
 
       <Hero />
 
