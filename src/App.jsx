@@ -11,34 +11,46 @@ import Bandeau from "./components/Bandeau.jsx";
 function App() {
   const [sombre, setSombre] = useState(false);
   const [difficulte, setDifficulte] = useState("toutes");
-
-  const conseils = [
-    {
-      titre: "Arroser moins",
-      texte: "La plupart des plantes meurent d’un excès d’eau, touchez la terre avant d’arroser.",
-    },
-    {
-      titre: "Tourner le pot",
-      texte: "Un quart de tour chaque semaine pour une pousse bien droite.",
-    },
-    {
-      titre: "Dépoussiérer",
-      texte: "Un chiffon humide sur les feuilles, elles captent mieux la lumière.",
-    },
-  ];
+  const [recherche, setRecherche] = useState("");
 
   function basculerTheme() {
     setSombre(!sombre);
   }
 
-  // F1 : filtrer les plantes par difficulté
-  const plantesFiltrees =
-    difficulte === "toutes"
-      ? plantes
-      : plantes.filter((plante) => plante.difficulte === difficulte);
+  const conseils = [
+    {
+      titre: "Arroser moins",
+      texte:
+        "La plupart des plantes meurent à cause d'un excès d'eau. Touchez la terre avant d'arroser.",
+    },
+    {
+      titre: "Tourner le pot",
+      texte:
+        "Tournez votre plante d'un quart de tour chaque semaine pour favoriser une croissance régulière.",
+    },
+    {
+      titre: "Dépoussiérer les feuilles",
+      texte:
+        "Nettoyez les feuilles avec un chiffon humide pour qu'elles captent mieux la lumière.",
+    },
+  ];
+
+  // F1 + F2 : filtrer les plantes par difficulté et par recherche
+  const plantesFiltrees = plantes.filter((plante) => {
+    const correspondDifficulte =
+      difficulte === "toutes" || plante.difficulte === difficulte;
+
+    const texteRecherche = recherche.toLowerCase().trim();
+
+    const correspondRecherche =
+      plante.nom.toLowerCase().includes(texteRecherche) ||
+      plante.nomLatin.toLowerCase().includes(texteRecherche);
+
+    return correspondDifficulte && correspondRecherche;
+  });
 
   return (
-    <div className={sombre ? "site sombre" : "site"}>
+    <div className={sombre ? "app sombre" : "app"}>
       <Header
         sombre={sombre}
         onBasculerTheme={basculerTheme}
@@ -48,21 +60,23 @@ function App() {
 
       <Hero />
 
-      <div className="boutique-page" id="boutique">
+      <main>
         <section className="boutique">
-          <div className="boutique-entete">
-            <h2>Toutes nos plantes</h2>
-            <p className="nb-plantes">
-              {plantesFiltrees.length} plantes
-            </p>
+          <div className="entete-boutique">
+            <h2>Notre boutique</h2>
+            <p>Découvrez notre sélection de plantes.</p>
           </div>
 
-          <div className="outils">
+          <div className="outils-boutique">
+            {/* F2 : recherche par nom commun ou nom latin */}
             <input
-              type="search"
-              placeholder="Rechercher une plante…"
+              type="text"
+              placeholder="Rechercher une plante..."
+              value={recherche}
+              onChange={(e) => setRecherche(e.target.value)}
             />
 
+            {/* F1 : filtre par difficulté */}
             <select
               value={difficulte}
               onChange={(e) => setDifficulte(e.target.value)}
@@ -74,7 +88,13 @@ function App() {
             </select>
           </div>
 
-          <div className="produits">
+          <p>
+            {plantesFiltrees.length} plante
+            {plantesFiltrees.length > 1 ? "s" : ""} trouvée
+            {plantesFiltrees.length > 1 ? "s" : ""}
+          </p>
+
+          <div className="grille-plantes">
             {plantesFiltrees.map((plante) => (
               <CartePlante
                 key={plante.id}
@@ -84,25 +104,25 @@ function App() {
           </div>
         </section>
 
-        <aside className="panier" id="panier">
-          <h2>Mon panier (0)</h2>
-          <p className="panier-vide">Votre panier est vide.</p>
-          <p className="panier-total">Total : 0,00 €</p>
-          <button type="button" className="bouton">
-            Vider le panier
-          </button>
-        </aside>
-      </div>
+        <section className="panier">
+          <h2>Mon panier</h2>
+          <p>Votre panier est vide pour le moment.</p>
+        </section>
 
-      <section className="conseils">
-        {conseils.map((conseil) => (
-          <Conseil
-            key={conseil.titre}
-            titre={conseil.titre}
-            texte={conseil.texte}
-          />
-        ))}
-      </section>
+        <section className="conseils">
+          <h2>Nos conseils</h2>
+
+          <div className="grille-conseils">
+            {conseils.map((conseil, index) => (
+              <Conseil
+                key={index}
+                titre={conseil.titre}
+                texte={conseil.texte}
+              />
+            ))}
+          </div>
+        </section>
+      </main>
 
       <Footer />
     </div>
