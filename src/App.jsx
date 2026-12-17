@@ -6,6 +6,8 @@ import Footer from "./components/Footer.jsx";
 import CartePlante from "./components/CartePlante.jsx";
 import Header from "./components/Header.jsx";
 import Conseil from "./components/Conseil.jsx";
+import Bandeau from "./components/Bandeau.jsx";
+
 
 function App() {
   const [sombre, setSombre] = useState(false);
@@ -35,6 +37,7 @@ function App() {
         sombre={sombre}
         onBasculerTheme={basculerTheme}
       />
+      <Bandeau message="Livraison offerte dès 40 € d’achat" />
 
       <Hero />
 
