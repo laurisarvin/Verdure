@@ -1,14 +1,9 @@
-// Presque tout le site est écrit dans ce seul composant.
-// Hero et Footer sont déjà extraits : servez-vous-en comme modèles.
-// Partie 1 du TP : extraire CartePlante et Header.
 
 import { useState } from "react";
 import { plantes } from "./data/plantes.js";
-import { formaterPrix } from "./utils/format.js";
 import Hero from "./components/Hero.jsx";
 import Footer from "./components/Footer.jsx";
-
-const LIBELLES = { facile: "Facile", intermediaire: "Intermédiaire", expert: "Expert" };
+import CartePlante from "./components/CartePlante.jsx";
 
 function App() {
   const [sombre, setSombre] = useState(false);
@@ -20,7 +15,10 @@ function App() {
   return (
     <div className={sombre ? "site sombre" : "site"}>
       <header className="header">
-        <a href="#" className="logo">Verdure<span>.</span></a>
+        <a href="#" className="logo">
+          Verdure<span>.</span>
+        </a>
+
         <nav>
           <ul className="menu">
             <li><a href="#" className="actif">Accueil</a></li>
@@ -28,11 +26,19 @@ function App() {
             <li><a href="#">Contact</a></li>
           </ul>
         </nav>
+
         <div className="header-actions">
-          <button type="button" className="bouton-theme" onClick={basculerTheme}>
+          <button
+            type="button"
+            className="bouton-theme"
+            onClick={basculerTheme}
+          >
             Thème sombre
           </button>
-          <a href="#panier" className="bouton bouton-contour">Mon panier</a>
+
+          <a href="#panier" className="bouton bouton-contour">
+            Mon panier
+          </a>
         </div>
       </header>
 
@@ -57,18 +63,10 @@ function App() {
 
           <div className="produits">
             {plantes.map((plante) => (
-              <article className="produit" key={plante.id}>
-                <div>
-                  <div className="produit-image" style={{ backgroundColor: plante.couleur }}></div>
-                  <p className="etiquette">{LIBELLES[plante.difficulte]}</p>
-                  <h3>{plante.nom}</h3>
-                  <p className="nom-latin">{plante.nomLatin}</p>
-                </div>
-                <div className="produit-bas">
-                  <p className="prix">{formaterPrix(plante.prix)}</p>
-                  <button type="button" className="bouton-ajouter">Ajouter</button>
-                </div>
-              </article>
+              <CartePlante
+                key={plante.id}
+                plante={plante}
+              />
             ))}
           </div>
         </section>
@@ -77,7 +75,9 @@ function App() {
           <h2>Mon panier (0)</h2>
           <p className="panier-vide">Votre panier est vide.</p>
           <p className="panier-total">Total : 0,00 €</p>
-          <button type="button" className="bouton">Vider le panier</button>
+          <button type="button" className="bouton">
+            Vider le panier
+          </button>
         </aside>
       </div>
 
