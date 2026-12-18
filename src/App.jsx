@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { plantes } from "./data/plantes.js";
 import Hero from "./components/Hero.jsx";
@@ -7,46 +6,66 @@ import CartePlante from "./components/CartePlante.jsx";
 import Header from "./components/Header.jsx";
 import Conseil from "./components/Conseil.jsx";
 import Bandeau from "./components/Bandeau.jsx";
+import Panier from "./components/Panier.jsx";
+
+const conseils = [
+  {
+    titre: "Arroser moins",
+    texte: "La plupart des plantes meurent d’un excès d’eau, touchez la terre avant d’arroser.",
+  },
+  {
+    titre: "Tourner le pot",
+    texte: "Un quart de tour chaque semaine pour une pousse bien droite.",
+  },
+  {
+    titre: "Dépoussiérer",
+    texte: "Un chiffon humide sur les feuilles, elles captent mieux la lumière.",
+  },
+];
 
 function App() {
   const [sombre, setSombre] = useState(false);
   const [difficulte, setDifficulte] = useState("toutes");
   const [recherche, setRecherche] = useState("");
+  const [panier, setPanier] = useState([]);
   const [tri, setTri] = useState("");
 
   function basculerTheme() {
     setSombre(!sombre);
   }
 
-  const conseils = [
-    {
-      titre: "Arroser moins",
-      texte:
-        "La plupart des plantes meurent à cause d'un excès d'eau. Touchez la terre avant d'arroser.",
-    },
-    {
-      titre: "Tourner le pot",
-      texte:
-        "Tournez votre plante d'un quart de tour chaque semaine pour favoriser une croissance régulière.",
-    },
-    {
-      titre: "Dépoussiérer les feuilles",
-      texte:
-        "Nettoyez les feuilles avec un chiffon humide pour qu'elles captent mieux la lumière.",
-    },
-  ];
+  // F3
+  function reinitialiser() {
+    setRecherche("");
+    setDifficulte("toutes");
+  }
 
-  // F1 + F2 : filtrer les plantes par difficulté et par recherche
+  // F4
+  function ajouter(plante) {
+    const ligne = {
+      cle: crypto.randomUUID(),
+      nom: plante.nom,
+      prix: plante.prix,
+    };
+    setPanier([...panier, ligne]);
+  }
+
+  function retirer(cle) {
+    setPanier(panier.filter((ligne) => ligne.cle !== cle));
+  }
+
+  function vider() {
+    setPanier([]);
+  }
+
+  // F1 + F2 : liste calculée (pas un état)
+  const texteRecherche = recherche.toLowerCase().trim();
   const plantesFiltrees = plantes.filter((plante) => {
     const correspondDifficulte =
       difficulte === "toutes" || plante.difficulte === difficulte;
-
-    const texteRecherche = recherche.toLowerCase().trim();
-
     const correspondRecherche =
       plante.nom.toLowerCase().includes(texteRecherche) ||
       plante.nomLatin.toLowerCase().includes(texteRecherche);
-
     return correspondDifficulte && correspondRecherche;
   });
 
@@ -63,36 +82,29 @@ function App() {
 
   return (
     <div className={sombre ? "site sombre" : "site"}>
-      <Header
-        sombre={sombre}
-        onBasculerTheme={basculerTheme}
-      />
+      <Header sombre={sombre} onBasculerTheme={basculerTheme} />
 
       <Bandeau message="Livraison offerte dès 40 € d’achat" />
 
       <Hero />
 
-      {/* Boutique et panier : disposition originale */}
       <div className="boutique-page" id="boutique">
-
         <section className="boutique">
           <div className="boutique-entete">
-            <h2>Notre boutique</h2>
-            <p>Découvrez notre sélection de plantes.</p>
+            <h2>Toutes nos plantes</h2>
+            <p className="nb-plantes">
+              {plantesFiltrees.length} plante
+              {plantesFiltrees.length > 1 ? "s" : ""}
+            </p>
           </div>
 
-          {/* F1, F2 et A1 : outils de recherche, filtre et tri */}
           <div className="outils">
-
-            {/* F2 : recherche */}
             <input
-              type="text"
-              placeholder="Rechercher une plante..."
+              type="search"
+              placeholder="Rechercher une plante…"
               value={recherche}
               onChange={(e) => setRecherche(e.target.value)}
             />
-
-            {/* F1 : filtre par difficulté */}
             <select
               value={difficulte}
               onChange={(e) => setDifficulte(e.target.value)}
@@ -116,41 +128,33 @@ function App() {
 
           </div>
 
-          {/* Nombre de plantes affichées */}
-          <p className="nb-plantes">
-            {plantesFiltrees.length} plante
-            {plantesFiltrees.length > 1 ? "s" : ""} trouvée
-            {plantesFiltrees.length > 1 ? "s" : ""}
-          </p>
-
-          {/* Cartes des plantes : classe CSS originale */}
-          <div className="produits">
-            {plantesTriees.map((plante) => (
-              <CartePlante
-                key={plante.id}
-                plante={plante}
-              />
-            ))}
-          </div>
+          {plantesFiltrees.length === 0 ? (
+            <div className="message-vide">
+              <p>Aucune plante ne correspond à votre recherche.</p>
+              <button type="button" className="bouton" onClick={reinitialiser}>
+                Réinitialiser
+              </button>
+            </div>
+          ) : (
+            <div className="produits">
+              {plantesFiltrees.map((plante) => (
+                <CartePlante
+                  key={plante.id}
+                  plante={plante}
+                  onAjouter={ajouter}
+                />
+              ))}
+            </div>
+          )}
         </section>
 
-        {/* Panier à droite : disposition originale */}
-        <aside className="panier" id="panier">
-          <h2>Mon panier</h2>
-          <p className="panier-vide">
-            Votre panier est vide pour le moment.
-          </p>
-        </aside>
-
+        <Panier lignes={panier} onRetirer={retirer} onVider={vider} />
       </div>
 
-      {/* Conseils */}
       <section className="conseils">
-        <h2>Nos conseils</h2>
-
-        {conseils.map((conseil, index) => (
+        {conseils.map((conseil) => (
           <Conseil
-            key={index}
+            key={conseil.titre}
             titre={conseil.titre}
             texte={conseil.texte}
           />
