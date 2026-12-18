@@ -12,6 +12,7 @@ function App() {
   const [sombre, setSombre] = useState(false);
   const [difficulte, setDifficulte] = useState("toutes");
   const [recherche, setRecherche] = useState("");
+  const [tri, setTri] = useState("");
 
   function basculerTheme() {
     setSombre(!sombre);
@@ -49,8 +50,19 @@ function App() {
     return correspondDifficulte && correspondRecherche;
   });
 
+  // A1 : trier les plantes
+  const plantesTriees = [...plantesFiltrees];
+
+  if (tri === "prix-croissant") {
+    plantesTriees.sort((a, b) => a.prix - b.prix);
+  } else if (tri === "prix-decroissant") {
+    plantesTriees.sort((a, b) => b.prix - a.prix);
+  } else if (tri === "nom") {
+    plantesTriees.sort((a, b) => a.nom.localeCompare(b.nom));
+  }
+
   return (
-    <div className={sombre ? "app sombre" : "app"}>
+    <div className={sombre ? "site sombre" : "site"}>
       <Header
         sombre={sombre}
         onBasculerTheme={basculerTheme}
@@ -60,15 +72,19 @@ function App() {
 
       <Hero />
 
-      <main>
+      {/* Boutique et panier : disposition originale */}
+      <div className="boutique-page" id="boutique">
+
         <section className="boutique">
-          <div className="entete-boutique">
+          <div className="boutique-entete">
             <h2>Notre boutique</h2>
             <p>Découvrez notre sélection de plantes.</p>
           </div>
 
-          <div className="outils-boutique">
-            {/* F2 : recherche par nom commun ou nom latin */}
+          {/* F1, F2 et A1 : outils de recherche, filtre et tri */}
+          <div className="outils">
+
+            {/* F2 : recherche */}
             <input
               type="text"
               placeholder="Rechercher une plante..."
@@ -86,16 +102,30 @@ function App() {
               <option value="intermediaire">Intermédiaire</option>
               <option value="expert">Expert</option>
             </select>
+
+            {/* A1 : tri */}
+            <select
+              value={tri}
+              onChange={(e) => setTri(e.target.value)}
+            >
+              <option value="">Ordre par défaut</option>
+              <option value="prix-croissant">Prix croissant</option>
+              <option value="prix-decroissant">Prix décroissant</option>
+              <option value="nom">Nom (A-Z)</option>
+            </select>
+
           </div>
 
-          <p>
+          {/* Nombre de plantes affichées */}
+          <p className="nb-plantes">
             {plantesFiltrees.length} plante
             {plantesFiltrees.length > 1 ? "s" : ""} trouvée
             {plantesFiltrees.length > 1 ? "s" : ""}
           </p>
 
-          <div className="grille-plantes">
-            {plantesFiltrees.map((plante) => (
+          {/* Cartes des plantes : classe CSS originale */}
+          <div className="produits">
+            {plantesTriees.map((plante) => (
               <CartePlante
                 key={plante.id}
                 plante={plante}
@@ -104,25 +134,28 @@ function App() {
           </div>
         </section>
 
-        <section className="panier">
+        {/* Panier à droite : disposition originale */}
+        <aside className="panier" id="panier">
           <h2>Mon panier</h2>
-          <p>Votre panier est vide pour le moment.</p>
-        </section>
+          <p className="panier-vide">
+            Votre panier est vide pour le moment.
+          </p>
+        </aside>
 
-        <section className="conseils">
-          <h2>Nos conseils</h2>
+      </div>
 
-          <div className="grille-conseils">
-            {conseils.map((conseil, index) => (
-              <Conseil
-                key={index}
-                titre={conseil.titre}
-                texte={conseil.texte}
-              />
-            ))}
-          </div>
-        </section>
-      </main>
+      {/* Conseils */}
+      <section className="conseils">
+        <h2>Nos conseils</h2>
+
+        {conseils.map((conseil, index) => (
+          <Conseil
+            key={index}
+            titre={conseil.titre}
+            texte={conseil.texte}
+          />
+        ))}
+      </section>
 
       <Footer />
     </div>
