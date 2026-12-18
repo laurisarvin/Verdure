@@ -16,7 +16,7 @@ function Panier({ lignes, onRetirer, onVider }) {
               <span>
                 {ligne.nom} · {formaterPrix(ligne.prix)}
               </span>
-              <button type="button" onClick={() => onRetirer(ligne.cle)}>
+              <button type="button" className="panier-retirer" onClick={() => onRetirer(ligne.cle)}>
                 Retirer
               </button>
             </li>

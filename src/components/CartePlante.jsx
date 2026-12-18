@@ -9,7 +9,7 @@ const LIBELLES = {
   expert: "Expert"
 };
 
-function CartePlante({ plante }) {
+function CartePlante({ plante ,onAjouter }) {
 
   const [likes, setLikes] = useState(0);
   const [detailsVisibles, setDetailsVisibles] = useState(false);
@@ -31,7 +31,7 @@ function CartePlante({ plante }) {
         </p>
 
         {plante.prix < 15 && (
-          <p className="etiquette-prix">Petit prix</p>
+          <p className="etiquette etiquette-prix">Petit prix</p>
         )}
 
         <h3>{plante.nom}</h3>
@@ -48,7 +48,7 @@ function CartePlante({ plante }) {
       <div className="produit-bas">
         <p className="prix">{formaterPrix(plante.prix)}</p>
 
-        <button type="button" className="bouton-ajouter">
+        <button type="button" className="bouton-ajouter" onClick={() => onAjouter(plante)}>
           Ajouter
         </button>
 
@@ -62,7 +62,7 @@ function CartePlante({ plante }) {
       </div>
 
       {detailsVisibles && (
-        <div className="details-plante">
+        <div className="details">
           <p>Lumière : {plante.lumiere}</p>
           <p>Arrosage : {plante.arrosage}</p>
         </div>

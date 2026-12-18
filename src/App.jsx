@@ -6,7 +6,7 @@ import CartePlante from "./components/CartePlante.jsx";
 import Header from "./components/Header.jsx";
 import Conseil from "./components/Conseil.jsx";
 import Bandeau from "./components/Bandeau.jsx";
-import Panier from "./components/panier.jsx";
+import Panier from "./components/Panier.jsx";
 
 const conseils = [
   {
