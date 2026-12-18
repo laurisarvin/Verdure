@@ -7,10 +7,12 @@ import CartePlante from "./components/CartePlante.jsx";
 import Header from "./components/Header.jsx";
 import Conseil from "./components/Conseil.jsx";
 import Bandeau from "./components/Bandeau.jsx";
+import Panier from "./components/panier.jsx";
 
 
 function App() {
   const [sombre, setSombre] = useState(false);
+  const [panier, setPanier] = useState([]);
 
   const conseils = [
   {
@@ -30,6 +32,29 @@ function App() {
   function basculerTheme() {
     setSombre(!sombre);
   }
+
+  function reinitialiser() {
+  setRecherche("");
+  setDifficulte("toutes");
+}
+
+
+function ajouter(plante) {
+  const ligne = {
+    cle: crypto.randomUUID(),
+    nom: plante.nom,
+    prix: plante.prix,
+  };
+  setPanier([...panier, ligne]);
+}
+
+function retirer(cle) {
+  setPanier(panier.filter((ligne) => ligne.cle !== cle));
+}
+
+function vider() {
+  setPanier([]);
+}
 
   return (
     <div className={sombre ? "site sombre" : "site"}>
@@ -58,24 +83,23 @@ function App() {
             </select>
           </div>
 
-          <div className="produits">
-            {plantes.map((plante) => (
-              <CartePlante
-                key={plante.id}
-                plante={plante}
-              />
-            ))}
-          </div>
+         {plantesFiltrees.length === 0 ? (
+              <div className="message-vide">
+                <p>Aucune plante ne correspond à votre recherche.</p>
+                <button type="button" className="bouton" onClick={reinitialiser}>
+                  Réinitialiser
+                </button>
+              </div>
+            ) : (
+              <div className="produits">
+                {plantesFiltrees.map((plante) => (
+                  <CartePlante key={plante.id} plante={plante} onAjouter={ajouter} />
+                ))}
+              </div>
+            )}
         </section>
 
-        <aside className="panier" id="panier">
-          <h2>Mon panier (0)</h2>
-          <p className="panier-vide">Votre panier est vide.</p>
-          <p className="panier-total">Total : 0,00 €</p>
-          <button type="button" className="bouton">
-            Vider le panier
-          </button>
-        </aside>
+        <Panier lignes={panier} onRetirer={retirer} onVider={vider} />
       </div>
 
       <section className="conseils">
