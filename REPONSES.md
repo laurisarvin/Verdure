@@ -55,3 +55,22 @@ Pourquoi garder l'état du thème dans App ?
 Parce que App est le composant parent de Header et du reste du site. Il doit pouvoir transmettre la valeur du thème et la fonction qui permet de le modifier.
 
 C'est le principe de transmission des données d'un parent vers un enfant avec les props.
+
+
+### les tâches que nous avons fait
+
+## Partie 2
+
+### julienne :
+ N2 ,N4, N6
+ 
+### Arvin: 
+N1,N3,N5
+
+## Partie 3
+
+## julienne : 
+F1,F2
+
+## Arvin : 
+F3,F4
