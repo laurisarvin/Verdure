@@ -28,6 +28,7 @@ function App() {
   const [difficulte, setDifficulte] = useState("toutes");
   const [recherche, setRecherche] = useState("");
   const [panier, setPanier] = useState([]);
+  const [tri, setTri] = useState("");
 
   function basculerTheme() {
     setSombre(!sombre);
@@ -68,6 +69,17 @@ function App() {
     return correspondDifficulte && correspondRecherche;
   });
 
+  // A1 : trier les plantes
+  const plantesTriees = [...plantesFiltrees];
+
+  if (tri === "prix-croissant") {
+    plantesTriees.sort((a, b) => a.prix - b.prix);
+  } else if (tri === "prix-decroissant") {
+    plantesTriees.sort((a, b) => b.prix - a.prix);
+  } else if (tri === "nom") {
+    plantesTriees.sort((a, b) => a.nom.localeCompare(b.nom));
+  }
+
   return (
     <div className={sombre ? "site sombre" : "site"}>
       <Header sombre={sombre} onBasculerTheme={basculerTheme} />
@@ -102,6 +114,18 @@ function App() {
               <option value="intermediaire">Intermédiaire</option>
               <option value="expert">Expert</option>
             </select>
+
+            {/* A1 : tri */}
+            <select
+              value={tri}
+              onChange={(e) => setTri(e.target.value)}
+            >
+              <option value="">Ordre par défaut</option>
+              <option value="prix-croissant">Prix croissant</option>
+              <option value="prix-decroissant">Prix décroissant</option>
+              <option value="nom">Nom (A-Z)</option>
+            </select>
+
           </div>
 
           {plantesFiltrees.length === 0 ? (
